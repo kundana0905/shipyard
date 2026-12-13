@@ -20,6 +20,7 @@ export default function ProductCard({
           className="card-img"
           sizes="(max-width: 560px) 100vw, 230px"
           preload={preload}
+          loading={preload ? undefined : "lazy"}
           fetchPriority={preload ? "high" : undefined}
         />
       </div>

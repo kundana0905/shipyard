@@ -34,3 +34,5 @@ npm run verify:export
 The static site is generated in `out/` for GitHub Pages. The export check verifies
 that every product detail page and image is generated under `/shipyard/`, and that
 the first catalog image is preloaded with high fetch priority.
+After publishing, the workflow checks the live catalog, product pages, and image
+assets before the deployment job succeeds.
