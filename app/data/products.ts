@@ -6,6 +6,7 @@ export interface Product {
   category: "Sneakers" | "Audio" | "Wearables" | "Gadgets";
   emoji: string;
   accent: string;
+  image: string;
   description: string;
   specs: string[];
 }
@@ -19,6 +20,7 @@ export const products: Product[] = [
     category: "Sneakers",
     emoji: "👟",
     accent: "#6c8cff",
+    image: "/products/wave-runner.svg",
     description: "A lightweight daily trainer with a springy foam midsole and a breathable knit upper.",
     specs: ["Knit upper", "Foam midsole", "320g per shoe", "Unisex sizing"],
   },
@@ -30,6 +32,7 @@ export const products: Product[] = [
     category: "Audio",
     emoji: "🎧",
     accent: "#a06cff",
+    image: "/products/pulse-buds.svg",
     description: "Compact earbuds with active noise cancellation and an eight-hour battery.",
     specs: ["Active noise cancellation", "8h battery", "USB-C case", "IPX4 sweatproof"],
   },
@@ -41,6 +44,7 @@ export const products: Product[] = [
     category: "Gadgets",
     emoji: "🎒",
     accent: "#f6a85b",
+    image: "/products/trail-messenger.svg",
     description: "A weather-resistant messenger bag with padded sleeves and quick-access storage.",
     specs: ["18L capacity", "Padded laptop sleeve", "Weather-resistant", "Recycled shell"],
   },
@@ -52,6 +56,7 @@ export const products: Product[] = [
     category: "Wearables",
     emoji: "⌚",
     accent: "#5bd0b3",
+    image: "/products/orbit-watch.svg",
     description: "An everyday fitness watch with guided workouts and a comfortable, water-resistant band.",
     specs: ["Heart-rate tracking", "7-day battery", "GPS", "5 ATM water resistance"],
   },
@@ -63,6 +68,7 @@ export const products: Product[] = [
     category: "Audio",
     emoji: "🎵",
     accent: "#ee6b85",
+    image: "/products/studio-cans.svg",
     description: "Comfortable over-ear headphones tuned for clear vocals, crisp highs, and balanced bass.",
     specs: ["40mm drivers", "30h battery", "Foldable design", "USB-C charging"],
   },
@@ -74,6 +80,7 @@ export const products: Product[] = [
     category: "Sneakers",
     emoji: "👟",
     accent: "#76a8d8",
+    image: "/products/street-low.svg",
     description: "A versatile everyday sneaker with a cushioned footbed and durable rubber outsole.",
     specs: ["Cushioned footbed", "Canvas upper", "Rubber outsole", "Unisex sizing"],
   },
@@ -85,6 +92,7 @@ export const products: Product[] = [
     category: "Gadgets",
     emoji: "📍",
     accent: "#ddb85b",
+    image: "/products/pocket-beacon.svg",
     description: "A small Bluetooth tracker that helps you find everyday essentials from your phone.",
     specs: ["Bluetooth range 100m", "Replaceable battery", "Find-my alert", "IP67 rated"],
   },
