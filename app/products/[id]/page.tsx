@@ -55,6 +55,7 @@ export default async function ProductPage({
             height={520}
             className="detail-img"
             sizes="(max-width: 760px) 100vw, 560px"
+            priority
           />
         </div>
         <div className="detail-body">
