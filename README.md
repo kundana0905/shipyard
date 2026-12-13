@@ -5,10 +5,10 @@ A product-catalog storefront built with Next.js and TypeScript.
 ## Deployment and performance
 
 - Live site: https://kundana0905.github.io/shipyard/
-- Lighthouse Performance: 96 (mobile, production static export)
-- The audit loaded all 7 product SVGs with 0 failed network requests.
-- [Lighthouse screenshot](docs/lighthouse-performance.png)
-- [Full Lighthouse HTML report](docs/lighthouse-report.report.html) · [JSON report](docs/lighthouse-report.report.json)
+- Lighthouse Performance: 100 (mobile, PageSpeed Insights, December 13, 2026).
+- [Live mobile Lighthouse report](https://pagespeed.web.dev/analysis/https-kundana0905-github-io-shipyard/rhtnhb317204td2puib9b0?form_factor=mobile)
+- [Lighthouse screenshot](docs/lighthouse-performance-live.png)
+- PageSpeed Insights reports no field data for this site yet; the score is from its mobile lab audit.
 
 ## Run locally
 
