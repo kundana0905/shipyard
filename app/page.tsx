@@ -1,25 +1,25 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import ProductCard from "./components/ProductCard";
+import { products } from "./data/products";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
+    <main className="container">
+      <header className="hero">
+        <h1 className="hero-title">ShipYard</h1>
+        <p className="hero-sub">Gear for people who build, run, and explore.</p>
+      </header>
+
+      <section>
+        <div className="section-head">
+          <h2 className="section-title">All products</h2>
+          <span className="section-count">{products.length} items</span>
         </div>
-      </main>
-    </div>
+        <div className="grid">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
