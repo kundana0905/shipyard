@@ -3,7 +3,7 @@
 A product-catalog storefront built with Next.js and TypeScript.
 
 - Live site: https://kundana0905.github.io/shipyard/
-- Lighthouse Performance: 96 (mobile)
+- Lighthouse Performance: 99 (mobile)
 
 ## Run locally
 
