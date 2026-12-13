@@ -23,6 +23,9 @@ npm run dev
 
 ```bash
 npm run build
+npm run verify:export
 ```
 
-The static site is generated in `out/` for GitHub Pages.
+The static site is generated in `out/` for GitHub Pages. The export check verifies
+that every product detail page is generated and that its product image is present
+at the `/shipyard/` asset path used by the project site.

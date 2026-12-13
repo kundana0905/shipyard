@@ -1,13 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
-import type { Product } from "../data/products";
+import { getProductImageSrc, type Product } from "../data/products";
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
     <Link href={`/products/${product.id}`} className="card">
       <div className="card-art" style={{ background: product.accent }}>
         <Image
-          src={product.image}
+          src={getProductImageSrc(product.image)}
           alt={product.name}
           width={460}
           height={345}
