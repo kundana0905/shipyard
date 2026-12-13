@@ -21,7 +21,7 @@ npm run dev
 
 - Browse a responsive catalog of products.
 - Open typed, statically generated detail pages.
-- Uses `next/image`, self-hosted `next/font`, preloaded high-priority detail images, lazy-loaded reviews, and per-page metadata.
+- Uses `next/image`, self-hosted `next/font`, preloaded high-priority catalog and detail images, lazy-loaded reviews, and per-page metadata.
 - Includes `app/loading.tsx`, a client-side retryable `app/error.tsx`, and `app/not-found.tsx`.
 
 ## Build
