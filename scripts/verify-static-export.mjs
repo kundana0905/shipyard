@@ -15,6 +15,27 @@ if (productImages.length === 0) {
 }
 
 const catalogHtml = await readFile(path.join(exportDir, "index.html"), "utf8");
+const firstCatalogImageTag = catalogHtml.match(/<img\b[^>]*>/)?.[0];
+const firstCatalogImage = firstCatalogImageTag?.match(/\bsrc="([^"]+)"/)?.[1];
+
+if (
+  !firstCatalogImageTag ||
+  !firstCatalogImage ||
+  !firstCatalogImageTag.includes('fetchPriority="high"')
+) {
+  throw new Error("The first catalog image must be rendered with high fetch priority");
+}
+
+const imagePreloaded = [...catalogHtml.matchAll(/<link\b[^>]*>/g)].some(
+  ([tag]) =>
+    tag.includes('rel="preload"') &&
+    tag.includes(`href="${firstCatalogImage}"`) &&
+    tag.includes('fetchPriority="high"'),
+);
+
+if (!imagePreloaded) {
+  throw new Error(`The first catalog image is not preloaded: ${firstCatalogImage}`);
+}
 
 for (const imageName of productImages) {
   const productId = path.basename(imageName, ".svg");
