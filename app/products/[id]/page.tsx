@@ -3,10 +3,14 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getProduct, products } from "../../data/products";
+import { getProduct, getProductImageSrc, products } from "../../data/products";
 
 const Reviews = dynamic(() => import("./Reviews"), {
-  loading: () => <div className="reviews-loading">Loading reviews…</div>,
+  loading: () => (
+    <div className="reviews-loading" role="status" aria-live="polite">
+      Loading reviews…
+    </div>
+  ),
 });
 
 export function generateStaticParams() {
@@ -49,13 +53,14 @@ export default async function ProductPage({
       <article className="detail">
         <div className="detail-art" style={{ background: product.accent }}>
           <Image
-            src={product.image}
+            src={getProductImageSrc(product.image)}
             alt={product.name}
             width={620}
             height={520}
             className="detail-img"
             sizes="(max-width: 760px) 100vw, 560px"
-            priority
+            preload
+            fetchPriority="high"
           />
         </div>
         <div className="detail-body">

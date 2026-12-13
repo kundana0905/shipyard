@@ -11,6 +11,10 @@ export interface Product {
   specs: string[];
 }
 
+export function getProductImageSrc(src: string): string {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${src}`;
+}
+
 export const products: Product[] = [
   {
     id: "wave-runner",

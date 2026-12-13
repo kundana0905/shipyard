@@ -1,4 +1,10 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Product not found | ShipYard",
+  description: "We could not find that item.",
+};
 
 export default function NotFound() {
   return (
