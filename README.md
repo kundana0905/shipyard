@@ -2,8 +2,13 @@
 
 A product-catalog storefront built with Next.js and TypeScript.
 
+## Deployment and performance
+
 - Live site: https://kundana0905.github.io/shipyard/
-- Lighthouse Performance: 96 (mobile)
+- Lighthouse Performance: 96 (mobile, production static export)
+- The audit loaded all 7 product SVGs with 0 failed network requests.
+- [Lighthouse screenshot](docs/lighthouse-performance.png)
+- [Full Lighthouse HTML report](docs/lighthouse-report.report.html) · [JSON report](docs/lighthouse-report.report.json)
 
 ## Run locally
 
@@ -16,8 +21,8 @@ npm run dev
 
 - Browse a responsive catalog of products.
 - Open typed, statically generated detail pages.
-- Uses optimized images, self-hosted fonts, lazy-loaded reviews, and per-page metadata.
-- Includes loading, error, and not-found states.
+- Uses `next/image`, self-hosted `next/font`, preloaded high-priority detail images, lazy-loaded reviews, and per-page metadata.
+- Includes `app/loading.tsx`, a client-side retryable `app/error.tsx`, and `app/not-found.tsx`.
 
 ## Build
 

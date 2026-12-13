@@ -6,7 +6,11 @@ import { notFound } from "next/navigation";
 import { getProduct, getProductImageSrc, products } from "../../data/products";
 
 const Reviews = dynamic(() => import("./Reviews"), {
-  loading: () => <div className="reviews-loading">Loading reviews…</div>,
+  loading: () => (
+    <div className="reviews-loading" role="status" aria-live="polite">
+      Loading reviews…
+    </div>
+  ),
 });
 
 export function generateStaticParams() {
@@ -55,7 +59,8 @@ export default async function ProductPage({
             height={520}
             className="detail-img"
             sizes="(max-width: 760px) 100vw, 560px"
-            priority
+            preload
+            fetchPriority="high"
           />
         </div>
         <div className="detail-body">
