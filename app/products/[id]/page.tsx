@@ -1,9 +1,34 @@
 import Link from "next/link";
+import Image from "next/image";
+import dynamic from "next/dynamic";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
 
+const Reviews = dynamic(() => import("./Reviews"), {
+  loading: () => <div className="reviews-loading">Loading reviews…</div>,
+});
+
 export function generateStaticParams() {
   return products.map((product) => ({ id: product.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProduct(id);
+
+  if (!product) {
+    return { title: "Product not found | ShipYard" };
+  }
+
+  return {
+    title: `${product.name} | ShipYard`,
+    description: product.tagline,
+  };
 }
 
 export default async function ProductPage({
@@ -23,7 +48,14 @@ export default async function ProductPage({
       <Link href="/" className="back-link">← Back to catalog</Link>
       <article className="detail">
         <div className="detail-art" style={{ background: product.accent }}>
-          <span className="detail-emoji" aria-hidden="true">{product.emoji}</span>
+          <Image
+            src={product.image}
+            alt={product.name}
+            width={620}
+            height={520}
+            className="detail-img"
+            sizes="(max-width: 760px) 100vw, 560px"
+          />
         </div>
         <div className="detail-body">
           <span className="card-category">{product.category}</span>
@@ -39,6 +71,7 @@ export default async function ProductPage({
           </ul>
         </div>
       </article>
+      <Reviews productId={product.id} />
     </main>
   );
 }
