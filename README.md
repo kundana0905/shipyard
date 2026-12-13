@@ -10,6 +10,14 @@ A product-catalog storefront built with Next.js and TypeScript.
 - [Lighthouse screenshot](docs/lighthouse-performance-live.png)
 - PageSpeed Insights reports no field data for this site yet; the score is from its mobile lab audit.
 
+## Source and live-page evidence
+
+- Catalog image priority and lazy loading: [`app/page.tsx`](app/page.tsx), [`app/components/ProductCard.tsx`](app/components/ProductCard.tsx)
+- Product image dimensions, preload, and lazy-loaded reviews: [`app/products/[id]/page.tsx`](app/products/[id]/page.tsx)
+- Self-hosted font: [`app/layout.tsx`](app/layout.tsx)
+- Resilient states: [`app/loading.tsx`](app/loading.tsx), [`app/error.tsx`](app/error.tsx), [`app/not-found.tsx`](app/not-found.tsx)
+- [Live catalog screenshot](docs/live-catalog-desktop.png) · [Live product detail screenshot](docs/live-product-detail-desktop.png)
+
 ## Run locally
 
 ```bash
